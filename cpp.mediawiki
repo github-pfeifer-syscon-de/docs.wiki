@@ -42,7 +42,7 @@ from [https://www.youtube.com/watch?v=ajRTADPXEko Kris van Rens]
 |-
 | Nothing   || Deflt     || Deflt    || Deflt     || Deflt      || Deflt     || Deflt
 |-
-| Any ctor  || style="background-color:#f08080;" |No decl.  || Deflt    || Deflt     || Deflt      || Deflt     || Deflt
+| Any ctor  || <font color=#f08080> No decl. </font>  || Deflt    || Deflt     || Deflt      || Deflt     || Deflt
 |-
 | Deflt ctor|| style="background-color:#c0c0c0;" |Userdecl. || Deflt    || Deflt     || Deflt      || Deflt     || Deflt
 |-
