@@ -2,7 +2,7 @@
 
 ## BackView
 
-[BackView](BackView.png|200px|thumb|BackView)
+![BackView](/images/BackView.png)
 
 If you think about taking backups it might be attractive to use hardlinks see rsync or cp -al. A basic overview is possible with du -hs as it shows the amount of space taken by a backup (it counts the inodes in selection only once). But to allow a bit more insight, the following Java-Program might be helpful to see what was backed up when:
 

@@ -3,7 +3,7 @@
 
 a nice tool for editing, especially if a Gui takes too much resources...
 
-[emacsPreview](emacsPreview.png|400px|Some general directions (Png preview))
+![Some general directions (Png preview)](/images/emacsPreview.png)
 
 And a Svg version:
 
