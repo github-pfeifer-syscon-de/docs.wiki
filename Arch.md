@@ -214,7 +214,7 @@ unset use_color sh
 ### Conky
 
 Some desktop background infos (replaced by gtk3/monglmm):
-After trying to nudge this in the right direction (as this isn't really lean for a config by hand thing) i decided to make my own solution see After trying to nudge this in the right direction (as this isn't really lean for a config by hand thing) i decided to make my own solution see ([Gtk3)] Monglmm.] Monglmm.
+After trying to nudge this in the right direction (as this isn't really lean for a config by hand thing) i decided to make my own solution see [Gtk3](Gtk3.md) Monglmm.
 
 ```
 pacman -S conky 
@@ -1617,11 +1617,9 @@ gdbus-codegen --generate-c-code thumbnail-generated --output-directory ../src  t
 
 Upgrade to 102 will frezze on startup.
 
-According to According to [Mozilla](https://bugzilla.mozilla.org/show_bug.cgi?id=1776218) this is related to calendar. this is related to calendar.
+According to [Mozilla](https://bugzilla.mozilla.org/show_bug.cgi?id=1776218) this is related to calendar.
 
 Change/add within profile user.js: 
 
 ```
 user_pref("calendar.icaljs", false);
-```
-

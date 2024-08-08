@@ -4,7 +4,7 @@ Some c++ basics:
 
 ## C++ 20
 
-from from [Cpp talk David Sackstein](https://www.youtube.com/watch?v=9ch7tZN4jeI)
+from [Cpp talk David Sackstein](https://www.youtube.com/watch?v=9ch7tZN4jeI)
 
 ### expected
 
@@ -22,7 +22,7 @@ no linux :(
 
 ## Templates
 
-form form [Timur Doumler](https://www.youtube.com/watch?v=xBAduq0RGes)
+form [Timur Doumler](https://www.youtube.com/watch?v=xBAduq0RGes)
 
 ### Subclass
 
@@ -35,16 +35,16 @@ template class Base<SubClass>;
 
 ## Special member functions
 
-from from [Kris van Rens](https://www.youtube.com/watch?v=ajRTADPXEko)
+from [Kris van Rens](https://www.youtube.com/watch?v=ajRTADPXEko)
 
 
 | Compiler implicitly declares|
 | Userdecl. | Def. ctor | dtor     | copy ctor | copy asign | move ctor | move asign
 | --- | --- | --- | --- | --- | --- | --- |
-| Nothing   | Deflt     | Deflt    | Deflt     | Deflt      | Deflt     | Deflt|
-| Any ctor  |&#129397;<mark>No decl.  </mark>| Deflt    | Deflt     | Deflt      | Deflt     | Deflt|
-| Deflt ctor|&#128528;<mark>Userdecl. </mark>| Deflt    | Deflt     | Deflt      | Deflt     | Deflt|
-| dtor      | Deflt     |&#128528;<mark>Userdecl.</mark>| Deflt     | Deflt      |&#129397;<mark>No decl.  </mark>|&#129397;<mark>No decl.</mark>|
+| Nothing   | Deflt     | Deflt    | Deflt     | Deflt      | Deflt     | Deflt |
+| Any ctor  |&#129397;<mark>No decl.  </mark>| Deflt    | Deflt     | Deflt      | Deflt     | Deflt |
+| Deflt ctor|&#128528;<mark>Userdecl. </mark>| Deflt    | Deflt     | Deflt      | Deflt     | Deflt |
+| dtor      | Deflt     |&#128528;<mark>Userdecl.</mark>| Deflt     | Deflt      |&#129397;<mark>No decl.  </mark>|&#129397;<mark>No decl. </mark>|
 | Copy ctor |&#129397;<mark>No decl.  </mark>| Deflt    |&#128528;<mark>Userdecl. </mark>| Deflt      |&#129397;<mark>No decl.  </mark>|&#129397;<mark>No decl.</mark>|
 | Copy asign| Deflt     | Deflt    | Deflt     |&#128528;<mark>Userdecl.  </mark>|&#129397;<mark>No decl.  </mark>|&#129397;<mark>No decl.</mark>|
 | Move ctor |&#129397;<mark>No decl.  </mark>| Deflt    |&#9940;<mark>Deleted   </mark>|&#9940;<mark>Deleted    </mark>|&#128528;<mark>Userdecl. </mark>|&#129397;<mark>No decl.</mark>|
@@ -52,19 +52,19 @@ from from [Kris van Rens](https://www.youtube.com/watch?v=ajRTADPXEko)
 
 ## lvalue, rvalue explaind
 
-from from [Ben Saks](https://www.youtube.com/watch?v=XS2JddPq7GQ&t=1683s)
+from [Ben Saks](https://www.youtube.com/watch?v=XS2JddPq7GQ&t=1683s)
 
-a lvalue is occupying storage (e.g. left side of assignment)
+a lvalue is occupying storage (e.g. left side of assignment) 
 
 a rvalue does not need storage (e.g. right side of assignment)
 
-a lvalue references use & operator
+a lvalue references use & operator 
 
 a rvalue references use && operator (used for move, here const is not useful)
 
 ## use enable_shared_from_this
 
-from from [Arthur O'Dwyer](https://www.youtube.com/watch?v=xGDLkt-jBJ4)
+from [Arthur O'Dwyer](https://www.youtube.com/watch?v=xGDLkt-jBJ4)
 
 
 ```
@@ -108,7 +108,7 @@ class Cust {
   std::string last;
   int id;
  public:
-  Cust(std::string f, std::string l ="", int i = 0)
+  Cust(std::string f, std::string l ="", int i = 0) 
   : first(std::move(f))
   , last(std::move(l))
   , id(i){
@@ -126,7 +126,7 @@ class Cust {
   int id;
  public:
   template <typename S1, typename S2, typename = std::enable_if_t<!std::is_convertible_v<S1,Cust>>>
-  Cust(S1&& f, S2&&l = "", int i = 0)
+  Cust(S1&& f, S2&&l = "", int i = 0) 
   : first(std::forward<S1>(f))
   , last(std::forward<S2>(l))
   , id(i){
@@ -166,7 +166,7 @@ struct class {
 ```
 template <typename T>
 struct named_heap {
-  named_heap()
+  named_heap() 
   : capacity{16u}
   , data_min{new T[capacity]}
   , data_max{new T[capacity]}
@@ -184,12 +184,12 @@ will do something, but not the expected ...
 ```
 template <typename T>
 struct named_heap : public named_collection_base {
-   named_heap(std::string name)
+   named_heap(std::string name) 
    {
     named_collection_base::name = std::move(name);
    }
+   
 ```
-
 better call the constructor explicitly, no double work.
 
 ## Implicit conversion are almost always evil
@@ -197,13 +197,13 @@ better call the constructor explicitly, no double work.
 ```
 template <typename T>
 struct named_heap : public named_collection_base {
-   named_heap(std::string name)
+   named_heap(std::string name) 
 ```
 
 will seen as converting constructor, which allow some stupid conversions.
 
 ```
-   explicit named_heap(std::string name)
+   explicit named_heap(std::string name) 
 ```
 
 ## Everything needs to be defined (just) once
@@ -219,7 +219,7 @@ placed in header will confuse the linker.
 ```
 template <typename T>
 struct named_heap {
-  named_heap()
+  named_heap() 
   : capacity{16u}
   , data_min{new T[capacity]}
   , data_max{new T[capacity]}
@@ -229,7 +229,7 @@ if the first new succeeds and the second fails the first will be freed.
 
 ## RAII means: one class one resource
 
-improve the above with C++11:
+improve the above with C++11:  
 
 ```
  , data_min{std::make_unique<T[]>(capacity)}
@@ -248,9 +248,7 @@ class named_object {
 };
 inline bool operator==(const named_object& a,const named_object& b) {
   return !(a!=b);
-}
+} 
 ```
 
 will cause indefinite recursion, or will not compile, as the instance a is declared as const so the operator!= will not be available if not declared as const.
-
-
